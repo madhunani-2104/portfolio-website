@@ -1,0 +1,251 @@
+.about {
+  padding: 100px 0;
+  background: var(--card-bg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-text h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat h4 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.stat p {
+  font-size: 0.9rem;
+  margin: 0;
+  opacity: 0.7;
+}
+
+.about-image {
+  display: flex;
+  justify-content: center;
+}
+
+.photo-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-photo {
+  width: 320px;
+  height: 320px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border: 5px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-photo:hover {
+  transform: scale(1.02);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+}
+
+/* Beautiful placeholder styles */
+.beautiful-placeholder {
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border: 5px solid rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.beautiful-placeholder::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.placeholder-content {
+  text-align: center;
+  color: white;
+  z-index: 2;
+  position: relative;
+}
+
+.avatar-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.placeholder-content h4 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.placeholder-content p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Animated background effect */
+.photo-container::before {
+  content: '';
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  border-radius: 25px;
+  z-index: -1;
+  animation: rotate 8s linear infinite;
+  filter: blur(10px);
+  opacity: 0.7;
+}
+
+.photo-container::after {
+  content: '';
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #43e97b 100%);
+  border-radius: 30px;
+  z-index: -2;
+  animation: rotate 12s linear infinite reverse;
+  filter: blur(15px);
+  opacity: 0.5;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Floating animation */
+.photo-container {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .stats {
+    justify-content: space-around;
+  }
+  
+  .profile-photo,
+  .beautiful-placeholder {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .photo-container::before {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .photo-container::after {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .avatar-icon {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-photo,
+  .beautiful-placeholder {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .photo-container::before {
+    width: 270px;
+    height: 270px;
+  }
+  
+  .photo-container::after {
+    width: 290px;
+    height: 290px;
+  }
+  
+  .placeholder-content h4 {
+    font-size: 1.3rem;
+  }
+  
+  .placeholder-content p {
+    font-size: 0.9rem;
+  }
+}
